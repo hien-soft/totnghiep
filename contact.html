@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liên Hệ & Yêu Cầu Báo Giá | HKD-HIENSOFT</title>
+  <meta name="description" content="Liên hệ HKD-HIENSOFT để được tư vấn, khảo sát miễn phí và nhận báo giá dịch vụ hạ tầng, mail server, phần mềm, outsource.">
+  <meta name="theme-color" content="#F46627">
+  <link rel="icon" type="image/webp" href="Images/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+  <div class="db-banner" id="db-banner" role="alert"></div>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <ol class="breadcrumb"><li><a href="index.html">Trang chủ</a></li><li>Liên hệ</li></ol>
+        <h1>Liên Hệ & Yêu Cầu Báo Giá</h1>
+        <p>Để lại thông tin hoặc gọi trực tiếp hotline – chuyên gia HKD-HIENSOFT sẽ phản hồi trong thời gian sớm nhất.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <div>
+          <div class="contact-cards">
+            <div class="contact-card">
+              <div class="cc-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div><h3>Địa chỉ văn phòng</h3><p data-company="address">Tầng 5, Tòa Nhà Công Nghệ Số, TP. Hồ Chí Minh, Việt Nam</p></div>
+            </div>
+            <div class="contact-card">
+              <div class="cc-icon"><i class="fa-solid fa-phone-volume"></i></div>
+              <div>
+                <h3>Hotline / Zalo</h3>
+                <p>Kỹ thuật: <a href="#" data-tel="hotline"><span data-company="hotline">0988 888 999</span></a></p>
+                <p>Kinh doanh: <a href="#" data-tel="phone"><span data-company="phone">0909 123 456</span></a></p>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="cc-icon"><i class="fa-regular fa-envelope"></i></div>
+              <div><h3>Email báo giá & hỗ trợ</h3><a href="#" data-mailto><span data-company="email">contact@hiensoft.vn</span></a></div>
+            </div>
+            <div class="contact-card">
+              <div class="cc-icon"><i class="fa-regular fa-clock"></i></div>
+              <div><h3>Giờ làm việc</h3><p>Thứ Hai - Thứ Bảy: 8:00 - 17:30</p><p>Trực kỹ thuật khẩn cấp 24/7</p></div>
+            </div>
+          </div>
+          <div class="map-frame" data-map></div>
+          <a class="link-arrow" style="margin-top:.75rem" href="#" data-directions target="_blank" rel="noopener"><i class="fa-solid fa-diamond-turn-right"></i> Chỉ đường đến văn phòng</a>
+        </div>
+
+        <div class="form-card">
+          <form id="contact-form" novalidate>
+            <h2>Gửi Yêu Cầu Tư Vấn</h2>
+            <p class="text-muted" style="margin-bottom:1.5rem">Các trường có dấu <span style="color:var(--color-danger)">*</span> là bắt buộc.</p>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="c-name">Họ và tên <span class="req">*</span></label>
+                <input class="form-control" id="c-name" name="full_name" type="text" autocomplete="name" placeholder="Nguyễn Văn A" required>
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="c-phone">Số điện thoại / Zalo <span class="req">*</span></label>
+                <input class="form-control" id="c-phone" name="phone" type="tel" autocomplete="tel" placeholder="0909 123 456" required>
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="c-email">Email <span class="req">*</span></label>
+                <input class="form-control" id="c-email" name="email" type="email" autocomplete="email" placeholder="ban@congty.com" required>
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="c-company">Tên công ty / doanh nghiệp</label>
+                <input class="form-control" id="c-company" name="company_name" type="text" autocomplete="organization" placeholder="Công ty TNHH ...">
+              </div>
+              <div class="form-group full">
+                <label for="c-service">Dịch vụ quan tâm</label>
+                <select class="form-control" id="c-service" name="service_id">
+                  <option value="">-- Chọn dịch vụ quan tâm --</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="c-message">Nội dung yêu cầu chi tiết <span class="req">*</span></label>
+                <textarea class="form-control" id="c-message" name="message" placeholder="Mô tả nhu cầu: số lượng người dùng, hệ thống hiện tại, thời gian mong muốn..." required></textarea>
+                <span class="field-error"></span>
+              </div>
+              <input type="text" name="website" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+            </div>
+            <button class="btn btn-primary btn-lg btn-block" type="submit" style="margin-top:1.5rem"><i class="fa-solid fa-paper-plane"></i> Gửi Yêu Cầu</button>
+            <p class="form-note"><i class="fa-solid fa-lock"></i> Thông tin của bạn được bảo mật và chỉ dùng để HKD-HIENSOFT liên hệ tư vấn.</p>
+          </form>
+
+          <div class="form-success" id="form-success" role="status">
+            <div class="fs-icon"><i class="fa-solid fa-check"></i></div>
+            <h2>Cảm ơn <span id="success-name"></span>!</h2>
+            <p class="text-muted">Yêu cầu của bạn đã được ghi nhận. Chuyên viên HKD-HIENSOFT sẽ liên hệ lại trong vòng 30 phút (giờ hành chính).</p>
+            <p class="text-muted">Cần hỗ trợ gấp? Gọi ngay <a href="#" data-tel="hotline"><strong data-company="hotline">0988 888 999</strong></a> hoặc nhắn Zalo.</p>
+            <button class="btn btn-outline" type="button" id="send-again"><i class="fa-solid fa-rotate-left"></i> Gửi yêu cầu khác</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

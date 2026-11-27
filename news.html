@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tin Tức & Kiến Thức Công Nghệ | HKD-HIENSOFT</title>
+  <meta name="description" content="Tin tức, kiến thức hạ tầng, bảo mật mail server, xu hướng phần mềm và kinh nghiệm outsource từ HKD-HIENSOFT.">
+  <meta name="theme-color" content="#F46627">
+  <link rel="icon" type="image/webp" href="Images/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="news">
+  <a class="skip-link" href="#main">Bỏ qua đến nội dung chính</a>
+  <div class="db-banner" id="db-banner" role="alert"></div>
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="page-header">
+      <div class="container">
+        <ol class="breadcrumb"><li><a href="index.html">Trang chủ</a></li><li>Tin tức</li></ol>
+        <h1>Tin Tức & Kiến Thức Công Nghệ</h1>
+        <p>Cập nhật kiến thức hạ tầng, bảo mật email, xu hướng phần mềm và kinh nghiệm outsource từ đội ngũ chuyên gia HKD-HIENSOFT.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="news-toolbar">
+          <div class="filter-chips" id="filter-chips" role="group" aria-label="Lọc theo danh mục"></div>
+          <label class="search-box">
+            <span class="sr-only">Tìm kiếm bài viết</span>
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="news-search" placeholder="Tìm bài viết (vd: mail, proxmox)..." autocomplete="off">
+          </label>
+        </div>
+        <p class="result-info" id="result-info" aria-live="polite"></p>
+        <div class="news-grid" id="news-grid">
+          <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+        </div>
+        <div class="load-more-wrap">
+          <button class="btn btn-outline" type="button" id="load-more" hidden><i class="fa-solid fa-rotate"></i> Tải thêm bài viết</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trang Quản Trị CSM | HKD-HIENSOFT</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#F46627">
+  <link rel="icon" type="image/webp" href="Images/logo.webp">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Màn hình chờ khởi động SQLite -->
+  <div class="loading-screen" id="loading-screen">
+    <div>
+      <img src="Images/logo.webp" alt="HKD-HIENSOFT">
+      <p id="loading-text">Đang khởi động SQLite WebAssembly...</p>
+    </div>
+  </div>
+
+  <!-- Đăng nhập -->
+  <div class="login-screen" id="login-screen" hidden>
+    <div class="login-card">
+      <div class="login-brand">
+        <img src="Images/logo.webp" alt="Logo HKD-HIENSOFT">
+        <h1>HKD-<span>HIENSOFT</span> CSM</h1>
+        <p class="text-muted">Đăng nhập để quản trị nội dung website</p>
+      </div>
+      <form id="login-form" novalidate>
+        <div class="form-group" style="margin-bottom:1rem">
+          <label for="login-user">Tên đăng nhập</label>
+          <div class="input-icon">
+            <i class="fa-regular fa-user"></i>
+            <input class="form-control" id="login-user" name="username" autocomplete="username" required>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:1.25rem">
+          <label for="login-pass">Mật khẩu</label>
+          <div class="input-icon">
+            <i class="fa-solid fa-lock"></i>
+            <input class="form-control" id="login-pass" name="password" type="password" autocomplete="current-password" required>
+            <button class="toggle-pass" type="button" aria-label="Hiện/ẩn mật khẩu"><i class="fa-regular fa-eye"></i></button>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg btn-block" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Đăng nhập</button>
+      </form>
+      <div class="login-hint" id="login-hint">
+        <i class="fa-solid fa-circle-info"></i>
+        <span>Tài khoản mặc định: <strong>admin</strong> / <strong>admin123</strong>. Hãy đổi mật khẩu sau khi đăng nhập.</span>
+      </div>
+      <p class="login-footer"><a href="index.html"><i class="fa-solid fa-arrow-left"></i> Quay lại website</a></p>
+    </div>
+  </div>
+
+  <!-- Ứng dụng quản trị -->
+  <div class="admin-app" id="admin-app" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="sidebar-brand" href="index.html" target="_blank" rel="noopener">
+        <img src="Images/logo.webp" alt="">
+        <span><strong>HKD-<span>HIENSOFT</span></strong><small>CSM Portal</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Menu quản trị">
+        <div class="nav-label">Tổng quan</div>
+        <button class="side-link" data-view="dashboard"><span class="emoji">📊</span> Tổng Quan</button>
+        <div class="nav-label">Nội dung</div>
+        <button class="side-link" data-view="services"><span class="emoji">⚙️</span> Quản Lý Dịch Vụ</button>
+        <button class="side-link" data-view="articles"><span class="emoji">📰</span> Quản Lý Tin Tức</button>
+        <button class="side-link" data-view="contacts"><span class="emoji">✉️</span> Yêu Cầu Liên Hệ <span class="count" id="new-count" hidden>0</span></button>
+        <div class="nav-label">Hệ thống</div>
+        <button class="side-link" data-view="header"><span class="emoji">🧭</span> Cấu Hình Header</button>
+        <button class="side-link" data-view="footer"><span class="emoji">📌</span> Cấu Hình Footer</button>
+        <button class="side-link" data-view="company"><span class="emoji">🏢</span> Cấu Hình Cty</button>
+        <button class="side-link" data-view="backup"><span class="emoji">💾</span> Sao Lưu CSDL</button>
+        <button class="side-link" data-view="account"><span class="emoji">🔐</span> Tài Khoản</button>
+      </nav>
+      <div class="sidebar-footer">
+        <a class="btn btn-outline btn-block" href="index.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Xem website</a>
+        <button class="btn btn-outline btn-block" id="logout-btn" type="button"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Mở menu"><i class="fa-solid fa-bars"></i></button>
+        <h1 id="view-title">Tổng Quan</h1>
+        <div class="topbar-right">
+          <span class="db-status" id="db-status" title="Trạng thái SQLite"><span>SQLite: Đã kết nối</span></span>
+          <div class="user-chip">
+            <span class="avatar" id="user-avatar">A</span>
+            <span class="user-name">Xin chào, <strong id="user-name">Admin</strong></span>
+          </div>
+        </div>
+      </header>
+      <main class="content" id="view-root"></main>
+    </div>
+  </div>
+
+  <!-- Modal dùng chung -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title">Tiêu đề</h2>
+        <button class="icon-btn" type="button" data-close-modal aria-label="Đóng"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Hộp thoại xác nhận -->
+  <div class="modal modal-sm" id="confirm-modal" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-dialog">
+      <div class="modal-body confirm-body">
+        <div class="confirm-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+        <h2 id="confirm-title">Xác nhận</h2>
+        <p class="text-muted" id="confirm-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" type="button" id="confirm-cancel">Hủy bỏ</button>
+        <button class="btn btn-danger" type="button" id="confirm-ok">Xác nhận</button>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="import-input" accept=".sqlite,.db,.sqlite3" hidden>
+
+  <script src="js/utils.js"></script>
+  <script src="js/db.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
